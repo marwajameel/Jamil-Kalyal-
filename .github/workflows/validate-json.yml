@@ -1,0 +1,28 @@
+name: Validate JSON Schema
+on: 
+  pull_request:
+    paths-ignore:
+      - README.md
+      - README
+      - LICENSE.md
+      - LICENSE
+      - .gitignore
+      - aaguid.json.schema
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  json-yaml-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: json-yaml-validate
+        id: json-yaml-validate
+        uses: GrantBirki/json-yaml-validate@v2.0.0
+        with:
+          comment: "true"
+          mode: "fail"
+          json_schema: "aaguid.json.schema"
